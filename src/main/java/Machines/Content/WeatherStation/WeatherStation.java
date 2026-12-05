@@ -11,7 +11,7 @@ public class WeatherStation extends BasicMachine {
     }
 
     private CommandOutput ReadTemperature() {
-        return MachineHelpers.of(getTemperature());
+        return MachineHelpers.commandOutputOf(getTemperature());
     }
 
     public float getTemperature() {

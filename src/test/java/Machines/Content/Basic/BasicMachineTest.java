@@ -22,7 +22,7 @@ public class BasicMachineTest {
 
         private CommandOutput count() {
             calls++;
-            return MachineHelpers.of(calls);
+            return MachineHelpers.commandOutputOf(calls);
         }
     }
 
