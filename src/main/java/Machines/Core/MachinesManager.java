@@ -1,6 +1,7 @@
-package Machines;
+package Machines.Core;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class MachinesManager {
@@ -14,6 +15,6 @@ public class MachinesManager {
     }
 
     public List<Machine> getMachines() {
-        return machines;
+        return Collections.unmodifiableList(machines);
     }
 }
