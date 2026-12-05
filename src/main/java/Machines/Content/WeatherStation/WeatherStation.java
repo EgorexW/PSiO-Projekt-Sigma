@@ -6,11 +6,12 @@ import Machines.Core.CommandOutput;
 import Machines.Core.MachineCommand;
 
 import java.util.ArrayList;
+import java.util.function.Supplier;
 
 public class WeatherStation extends BasicMachine {
     WeatherStation(String name) {
         super(name);
-        commands.add(new BasicCommand("Read Temperature", this::ReadTemperature));
+        addCommand("Read Temperature", this::ReadTemperature);
     }
 
     private CommandOutput ReadTemperature() {

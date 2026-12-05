@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.function.Supplier;
 
 public abstract class BasicMachine implements Machine {
     private final String name;
@@ -15,6 +16,12 @@ public abstract class BasicMachine implements Machine {
     @Override
     public List<MachineCommand> getCommands() {
         return Collections.unmodifiableList(commands);
+    }
+
+
+
+    protected void addCommand(String name, Supplier<CommandOutput> command) {
+        commands.add(new BasicCommand(name, command));
     }
 
     @Override
@@ -28,8 +35,9 @@ public abstract class BasicMachine implements Machine {
     @Override
     public CommandOutput executeCommand(MachineCommand command) {
         var commandOutput = new CommandOutput();
+        // Own commands get run, foreign ones get NotRecognized, and it never throws
         if (!commands.contains(command)) {
-            commandOutput.validation = EnumSet.of(CommandValidation.NotRecognized);
+            commandOutput.errors = EnumSet.of(CommandErrors.NotRecognized);
             return commandOutput;
         }
         var basicCommand = (BasicCommand)command;

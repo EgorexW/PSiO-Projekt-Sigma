@@ -1,5 +1,5 @@
 package Machines.Core;
 
-public enum CommandValidation {
+public enum CommandErrors {
     NotRecognized
 }

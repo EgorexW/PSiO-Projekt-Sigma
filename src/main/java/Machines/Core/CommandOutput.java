@@ -4,7 +4,7 @@ import java.util.EnumSet;
 import java.util.Optional;
 
 public class CommandOutput {
-    public EnumSet<CommandValidation> validation = EnumSet.noneOf(CommandValidation.class);
+    public EnumSet<CommandErrors> errors = EnumSet.noneOf(CommandErrors.class);
 
     Float value;
 
