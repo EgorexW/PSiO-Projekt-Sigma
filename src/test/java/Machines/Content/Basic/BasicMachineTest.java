@@ -2,6 +2,7 @@ package Machines.Content.Basic;
 
 import Machines.Core.CommandErrors;
 import Machines.Core.CommandOutput;
+import Machines.Core.MachineHelpers;
 import Machines.Core.MachineCommand;
 import org.junit.jupiter.api.Test;
 
@@ -21,7 +22,7 @@ public class BasicMachineTest {
 
         private CommandOutput count() {
             calls++;
-            return CommandOutput.of(calls);
+            return MachineHelpers.of(calls);
         }
     }
 

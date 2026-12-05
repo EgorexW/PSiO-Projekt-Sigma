@@ -6,7 +6,7 @@ import java.util.Optional;
 public class CommandOutput {
     public EnumSet<CommandErrors> errors = EnumSet.noneOf(CommandErrors.class);
 
-    Float value;
+    private Float value;
 
     public void setValue(float value) {
         this.value = value;
@@ -14,13 +14,5 @@ public class CommandOutput {
 
     public Optional<Float> tryGetValue() {
         return Optional.ofNullable(value);
-    }
-
-    // Helpers
-
-    public static CommandOutput of(float value) {
-        var commandOutput = new CommandOutput();
-        commandOutput.value = value;
-        return commandOutput;
     }
 }

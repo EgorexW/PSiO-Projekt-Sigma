@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class CommandOutputTest {
     @Test
     void ofCarriesValueAndNoErrors() {
-        var output = CommandOutput.of(2.5f);
+        var output = MachineHelpers.of(2.5f);
 
         assertEquals(Optional.of(2.5f), output.tryGetValue());
         assertTrue(output.errors.isEmpty());

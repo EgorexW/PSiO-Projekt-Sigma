@@ -36,6 +36,7 @@ public abstract class BasicMachine implements Machine {
     public CommandOutput executeCommand(MachineCommand command) {
         var commandOutput = new CommandOutput();
         // Own commands get run, foreign ones get NotRecognized, and it never throws
+        //noinspection SuspiciousMethodCalls
         if (!commands.contains(command)) {
             commandOutput.errors = EnumSet.of(CommandErrors.NotRecognized);
             return commandOutput;

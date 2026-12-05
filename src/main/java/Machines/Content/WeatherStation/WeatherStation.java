@@ -1,12 +1,8 @@
 package Machines.Content.WeatherStation;
 
-import Machines.Content.Basic.BasicCommand;
 import Machines.Content.Basic.BasicMachine;
 import Machines.Core.CommandOutput;
-import Machines.Core.MachineCommand;
-
-import java.util.ArrayList;
-import java.util.function.Supplier;
+import Machines.Core.MachineHelpers;
 
 public class WeatherStation extends BasicMachine {
     public WeatherStation(String name) {
@@ -15,7 +11,7 @@ public class WeatherStation extends BasicMachine {
     }
 
     private CommandOutput ReadTemperature() {
-        return CommandOutput.of(getTemperature());
+        return MachineHelpers.of(getTemperature());
     }
 
     public float getTemperature() {
