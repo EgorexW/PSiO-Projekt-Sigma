@@ -1,11 +1,9 @@
 package Machines.Content.Basic;
 
-import Machines.Core.CommandOutput;
-import Machines.Core.CommandValidation;
-import Machines.Core.Machine;
-import Machines.Core.MachineCommand;
+import Machines.Core.*;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.EnumSet;
 import java.util.List;
 
@@ -16,7 +14,7 @@ public abstract class BasicMachine implements Machine {
 
     @Override
     public List<MachineCommand> getCommands() {
-        return List.of();
+        return Collections.unmodifiableList(commands);
     }
 
     @Override
@@ -34,7 +32,7 @@ public abstract class BasicMachine implements Machine {
             commandOutput.validation = EnumSet.of(CommandValidation.NotRecognized);
             return commandOutput;
         }
-        var basicCommand =  (BasicCommand)command;
+        var basicCommand = (BasicCommand)command;
         return basicCommand.execute();
     }
 }

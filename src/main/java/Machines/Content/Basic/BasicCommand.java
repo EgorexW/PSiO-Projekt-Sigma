@@ -1,14 +1,25 @@
 package Machines.Content.Basic;
 
 import Machines.Core.CommandOutput;
-import Machines.Core.CommandType;
 import Machines.Core.MachineCommand;
 
-public abstract class BasicCommand implements MachineCommand {
-    @Override
-    public String getName() {
-        return getClass().getSimpleName();
+import java.util.function.Supplier;
+
+public class BasicCommand implements MachineCommand {
+    String name;
+    Supplier<CommandOutput> func;
+
+    public BasicCommand(String name, Supplier<CommandOutput> func) {
+        this.name = name;
+        this.func = func;
     }
 
-    public abstract CommandOutput execute();
+    @Override
+    public String getName() {
+        return name;
+    }
+
+    public CommandOutput execute(){
+        return func.get();
+    }
 }

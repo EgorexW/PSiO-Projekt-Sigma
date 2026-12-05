@@ -15,4 +15,12 @@ public class CommandOutput {
     public Optional<Float> tryGetValue() {
         return Optional.ofNullable(value);
     }
+
+    // Helpers
+
+    public static CommandOutput of(float value) {
+        var commandOutput = new CommandOutput();
+        commandOutput.value = value;
+        return commandOutput;
+    }
 }
