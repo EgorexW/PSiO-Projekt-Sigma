@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.function.Supplier;
 
 public class WeatherStation extends BasicMachine {
-    WeatherStation(String name) {
+    public WeatherStation(String name) {
         super(name);
         addCommand("Read Temperature", this::ReadTemperature);
     }

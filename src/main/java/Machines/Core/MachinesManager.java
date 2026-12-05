@@ -7,7 +7,7 @@ import java.util.List;
 public class MachinesManager {
     List<Machine> machines = new ArrayList<>();
 
-    MachinesManager() {
+    public MachinesManager() {
         machines = new ArrayList<>();
     }
     public void addMachine(Machine machine) {
