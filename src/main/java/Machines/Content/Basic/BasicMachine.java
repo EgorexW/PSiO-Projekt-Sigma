@@ -12,6 +12,9 @@ public abstract class BasicMachine implements Machine {
     private final String name;
     protected final List<BasicCommand> commands = new ArrayList<>();
 
+    protected BasicMachine(String name) {
+        this.name = name;
+    }
 
     @Override
     public List<MachineCommand> getCommands() {
@@ -29,9 +32,6 @@ public abstract class BasicMachine implements Machine {
         return getClass().getSimpleName() + ": " + name;
     }
 
-    protected BasicMachine(String name) {
-        this.name = name;
-    }
     @Override
     public CommandOutput executeCommand(MachineCommand command) {
         var commandOutput = new CommandOutput();
