@@ -1,4 +1,4 @@
-package org.example;
+package WeatherSystem;
 import java.util.*;
 public class WeatherReader
 {

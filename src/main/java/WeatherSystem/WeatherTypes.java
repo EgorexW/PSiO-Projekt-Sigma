@@ -1,4 +1,4 @@
-package org.example;
+package WeatherSystem;
 
 public enum WeatherTypes
 {
