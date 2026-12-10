@@ -12,7 +12,7 @@ public class CommandOutputTest {
         var output = MachineHelpers.commandOutputOf(2.5f);
 
         assertEquals(Optional.of(2.5f), output.tryGetValue());
-        assertTrue(output.errors.isEmpty());
+        assertTrue(output.getErrors().isEmpty());
     }
 
     @Test
@@ -20,6 +20,13 @@ public class CommandOutputTest {
         var output = new CommandOutput();
 
         assertTrue(output.tryGetValue().isEmpty());
-        assertTrue(output.errors.isEmpty());
+        assertTrue(output.getErrors().isEmpty());
+    }
+
+    @Test
+    void errorsCannotBeModifiedFromOutside() {
+        var output = new CommandOutput();
+
+        assertThrows(UnsupportedOperationException.class, () -> output.getErrors().add(CommandErrors.NotRecognized));
     }
 }

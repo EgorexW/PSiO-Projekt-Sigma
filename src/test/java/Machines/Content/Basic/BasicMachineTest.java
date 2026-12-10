@@ -1,6 +1,9 @@
 package Machines.Content.Basic;
 
+import Machines.Basic.BasicCommand;
+import Machines.Basic.BasicMachine;
 import Machines.Core.CommandErrors;
+import Machines.Core.CommandFlags;
 import Machines.Core.CommandOutput;
 import Machines.Core.MachineHelpers;
 import Machines.Core.MachineCommand;
@@ -32,7 +35,7 @@ public class BasicMachineTest {
 
         var output = machine.executeCommand(machine.getCommands().getFirst());
 
-        assertTrue(output.errors.isEmpty());
+        assertTrue(output.getErrors().isEmpty());
         assertEquals(Optional.of(1f), output.tryGetValue());
         assertEquals(1, machine.calls);
     }
@@ -40,11 +43,11 @@ public class BasicMachineTest {
     @Test
     void rejectsForeignCommand() {
         var machine = new TestMachine("A");
-        MachineCommand foreign = () -> "Count";
+        MachineCommand foreign = new BasicCommand("Count", () -> MachineHelpers.commandOutputOf(0));
 
         var output = machine.executeCommand(foreign);
 
-        assertEquals(EnumSet.of(CommandErrors.NotRecognized), output.errors);
+        assertEquals(EnumSet.of(CommandErrors.NotRecognized), output.getErrors());
         assertTrue(output.tryGetValue().isEmpty());
         assertEquals(0, machine.calls);
     }
@@ -56,9 +59,34 @@ public class BasicMachineTest {
 
         var output = first.executeCommand(second.getCommands().getFirst());
 
-        assertEquals(EnumSet.of(CommandErrors.NotRecognized), output.errors);
+        assertEquals(EnumSet.of(CommandErrors.NotRecognized), output.getErrors());
         assertEquals(0, first.calls);
         assertEquals(0, second.calls);
+    }
+
+    @Test
+    void commandAddedWithoutFlagsHasNoFlags() {
+        var machine = new TestMachine("A");
+
+        assertTrue(machine.getCommands().getFirst().getFlags().isEmpty());
+    }
+
+    @Test
+    void commandAddedWithFlagsExposesThem() {
+        var machine = new TestMachine("A") {
+            {
+                addCommand("Fuel", EnumSet.of(CommandFlags.FuelLevel), () -> MachineHelpers.commandOutputOf(1));
+            }
+        };
+
+        assertEquals(EnumSet.of(CommandFlags.FuelLevel), machine.getCommands().getLast().getFlags());
+    }
+
+    @Test
+    void commandFlagsCannotBeModifiedFromOutside() {
+        var machine = new TestMachine("A");
+
+        assertThrows(UnsupportedOperationException.class, () -> machine.getCommands().getFirst().getFlags().add(CommandFlags.FuelLevel));
     }
 
     @Test

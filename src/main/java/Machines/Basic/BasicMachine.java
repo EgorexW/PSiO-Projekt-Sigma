@@ -1,4 +1,4 @@
-package Machines.Content.Basic;
+package Machines.Basic;
 
 import Machines.Core.*;
 
@@ -22,9 +22,11 @@ public abstract class BasicMachine implements Machine {
     }
 
 
-
+    protected void addCommand(String name, EnumSet<CommandFlags> flags, Supplier<CommandOutput> command) {
+        commands.add(new BasicCommand(name, flags, command));
+    }
     protected void addCommand(String name, Supplier<CommandOutput> command) {
-        commands.add(new BasicCommand(name, command));
+        addCommand(name, EnumSet.noneOf(CommandFlags.class), command);
     }
 
     @Override
@@ -34,12 +36,10 @@ public abstract class BasicMachine implements Machine {
 
     @Override
     public CommandOutput executeCommand(MachineCommand command) {
-        var commandOutput = new CommandOutput();
         // Own commands get run, foreign ones get NotRecognized, and it never throws
         //noinspection SuspiciousMethodCalls
         if (!commands.contains(command)) {
-            commandOutput.errors = EnumSet.of(CommandErrors.NotRecognized);
-            return commandOutput;
+            return new CommandOutput(EnumSet.of(CommandErrors.NotRecognized));
         }
         var basicCommand = (BasicCommand)command;
         return basicCommand.execute();

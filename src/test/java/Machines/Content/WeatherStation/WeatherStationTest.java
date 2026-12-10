@@ -25,7 +25,7 @@ public class WeatherStationTest {
 
         var output = station.executeCommand(command);
 
-        assertTrue(output.errors.isEmpty());
+        assertTrue(output.getErrors().isEmpty());
         assertEquals(Optional.of(station.getTemperature()), output.tryGetValue());
     }
 
