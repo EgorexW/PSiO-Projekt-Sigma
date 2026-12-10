@@ -1,5 +1,6 @@
 package Machines.Content.Basic;
 
+import Machines.Basic.BasicMachine;
 import Machines.Core.CommandErrors;
 import Machines.Core.CommandOutput;
 import Machines.Core.MachineHelpers;

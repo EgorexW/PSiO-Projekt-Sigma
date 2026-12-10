@@ -1,6 +1,6 @@
 package Machines.Content.WeatherStation;
 
-import Machines.Content.Basic.BasicMachine;
+import Machines.Basic.BasicMachine;
 import Machines.Core.CommandOutput;
 import Machines.Core.MachineHelpers;
 

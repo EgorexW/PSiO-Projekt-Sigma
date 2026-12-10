@@ -1,4 +1,4 @@
-package Machines.Content.Basic;
+package Machines.Basic;
 
 import Machines.Core.*;
 
@@ -22,7 +22,9 @@ public abstract class BasicMachine implements Machine {
     }
 
 
-
+    protected void addCommand(String name, EnumSet<CommandFlags> flags, Supplier<CommandOutput> command) {
+        commands.add(new BasicCommand(name, flags, command));
+    }
     protected void addCommand(String name, Supplier<CommandOutput> command) {
         commands.add(new BasicCommand(name, command));
     }

@@ -1,0 +1,37 @@
+package Machines.Basic;
+
+import Machines.Core.CommandFlags;
+import Machines.Core.CommandOutput;
+import Machines.Core.MachineCommand;
+
+import java.util.EnumSet;
+import java.util.function.Supplier;
+
+public class BasicCommand implements MachineCommand {
+    String name;
+    EnumSet<CommandFlags> flags;
+    Supplier<CommandOutput> func;
+
+    public BasicCommand(String name, EnumSet<CommandFlags> flags, Supplier<CommandOutput> func){
+        this.name = name;
+        this.flags = flags;
+        this.func = func;
+    }
+    public BasicCommand(String name, Supplier<CommandOutput> func) {
+        this(name, EnumSet.noneOf(CommandFlags.class), func);
+    }
+
+    @Override
+    public String getName() {
+        return name;
+    }
+
+    @Override
+    public EnumSet<CommandFlags> getFlags() {
+        return flags;
+    }
+
+    public CommandOutput execute(){
+        return func.get();
+    }
+}
