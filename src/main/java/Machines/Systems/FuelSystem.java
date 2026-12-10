@@ -13,11 +13,8 @@ public class FuelSystem {
             if (!command.getFlags().contains(CommandFlags.FuelLevel)) {
                 continue;
             }
-            if (fuelLevel.isPresent()){
-                IO.println("Warning: More than one FuelLevel command for " + machine.getName());
-                break;
-            }
             fuelLevel = machine.executeCommand(command).tryGetValue();
+            break;
         }
         return fuelLevel;
     }

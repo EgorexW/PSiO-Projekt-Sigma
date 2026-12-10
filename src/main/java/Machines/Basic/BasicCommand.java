@@ -4,7 +4,9 @@ import Machines.Core.CommandFlags;
 import Machines.Core.CommandOutput;
 import Machines.Core.MachineCommand;
 
+import java.util.Collections;
 import java.util.EnumSet;
+import java.util.Set;
 import java.util.function.Supplier;
 
 public class BasicCommand implements MachineCommand {
@@ -27,8 +29,8 @@ public class BasicCommand implements MachineCommand {
     }
 
     @Override
-    public EnumSet<CommandFlags> getFlags() {
-        return flags;
+    public Set<CommandFlags> getFlags() {
+        return Collections.unmodifiableSet(flags);
     }
 
     public CommandOutput execute(){

@@ -1,5 +1,6 @@
 package Machines.Core;
 
+import java.util.Collections;
 import java.util.EnumSet;
 import java.util.Optional;
 import java.util.Set;
@@ -24,6 +25,6 @@ public class CommandOutput {
     }
 
     public Set<CommandErrors> getErrors() {
-        return errors;
+        return  Collections.unmodifiableSet(errors);
     }
 }
