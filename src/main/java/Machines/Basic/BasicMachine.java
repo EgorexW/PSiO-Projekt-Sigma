@@ -26,7 +26,7 @@ public abstract class BasicMachine implements Machine {
         commands.add(new BasicCommand(name, flags, command));
     }
     protected void addCommand(String name, Supplier<CommandOutput> command) {
-        commands.add(new BasicCommand(name, command));
+        addCommand(name, EnumSet.noneOf(CommandFlags.class), command);
     }
 
     @Override
