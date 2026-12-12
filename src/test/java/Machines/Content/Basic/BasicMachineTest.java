@@ -5,7 +5,7 @@ import Machines.Basic.BasicMachine;
 import Machines.Core.CommandErrors;
 import Machines.Core.CommandFlags;
 import Machines.Core.CommandOutput;
-import Machines.Core.MachineHelpers;
+import Machines.Helpers.MachineHelpers;
 import Machines.Core.MachineCommand;
 import org.junit.jupiter.api.Test;
 
