@@ -1,6 +1,7 @@
 package Machines.Basic;
 
 import Machines.Core.*;
+import Machines.Helpers.MachineHelpers;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -12,15 +13,17 @@ public abstract class BasicMachine implements Machine {
     private final String name;
     protected final List<BasicCommand> commands = new ArrayList<>();
 
+    protected boolean readyState = true;
+
     protected BasicMachine(String name) {
         this.name = name;
+        addCommand("Get Ready State", EnumSet.of(CommandFlags.ReadyState), this::GetReadyState);
     }
 
     @Override
     public List<MachineCommand> getCommands() {
         return Collections.unmodifiableList(commands);
     }
-
 
     protected void addCommand(String name, EnumSet<CommandFlags> flags, Supplier<CommandOutput> command) {
         commands.add(new BasicCommand(name, flags, command));
@@ -43,5 +46,13 @@ public abstract class BasicMachine implements Machine {
         }
         var basicCommand = (BasicCommand)command;
         return basicCommand.execute();
+    }
+
+    protected CommandOutput GetReadyState(){
+        return MachineHelpers.commandOutputOf(getReadyState());
+    }
+
+    private float getReadyState() {
+        return readyState ? 1 : 0;
     }
 }

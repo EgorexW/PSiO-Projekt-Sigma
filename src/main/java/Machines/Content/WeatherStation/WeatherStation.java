@@ -2,7 +2,7 @@ package Machines.Content.WeatherStation;
 
 import Machines.Basic.BasicMachine;
 import Machines.Core.CommandOutput;
-import Machines.Core.MachineHelpers;
+import Machines.Helpers.MachineHelpers;
 
 public class WeatherStation extends BasicMachine {
     public WeatherStation(String name) {

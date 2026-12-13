@@ -5,7 +5,8 @@ import Machines.Basic.BasicMachine;
 import Machines.Core.CommandErrors;
 import Machines.Core.CommandFlags;
 import Machines.Core.CommandOutput;
-import Machines.Core.MachineHelpers;
+import Machines.Helpers.CommonTraits;
+import Machines.Helpers.MachineHelpers;
 import Machines.Core.MachineCommand;
 import org.junit.jupiter.api.Test;
 
@@ -23,6 +24,10 @@ public class BasicMachineTest {
             addCommand("Count", this::count);
         }
 
+        void breakDown() {
+            readyState = false;
+        }
+
         private CommandOutput count() {
             calls++;
             return MachineHelpers.commandOutputOf(calls);
@@ -33,7 +38,7 @@ public class BasicMachineTest {
     void runsOwnCommand() {
         var machine = new TestMachine("A");
 
-        var output = machine.executeCommand(machine.getCommands().getFirst());
+        var output = machine.executeCommand(machine.getCommands().getLast());
 
         assertTrue(output.getErrors().isEmpty());
         assertEquals(Optional.of(1f), output.tryGetValue());
@@ -68,7 +73,7 @@ public class BasicMachineTest {
     void commandAddedWithoutFlagsHasNoFlags() {
         var machine = new TestMachine("A");
 
-        assertTrue(machine.getCommands().getFirst().getFlags().isEmpty());
+        assertTrue(machine.getCommands().getLast().getFlags().isEmpty());
     }
 
     @Test
@@ -94,5 +99,30 @@ public class BasicMachineTest {
         var machine = new TestMachine("A");
 
         assertThrows(UnsupportedOperationException.class, () -> machine.getCommands().clear());
+    }
+
+    @Test
+    void everyMachineHasExactlyOneReadyStateCommand() {
+        var machine = new TestMachine("A");
+
+        var readyCommands = machine.getCommands().stream().filter(c -> c.getFlags().contains(CommandFlags.ReadyState)).count();
+
+        assertEquals(1, readyCommands);
+    }
+
+    @Test
+    void newMachineIsReady() {
+        var machine = new TestMachine("A");
+
+        assertEquals(Optional.of(true), CommonTraits.GetReadyState(machine));
+    }
+
+    @Test
+    void brokenMachineIsNotReady() {
+        var machine = new TestMachine("A");
+
+        machine.breakDown();
+
+        assertEquals(Optional.of(false), CommonTraits.GetReadyState(machine));
     }
 }
