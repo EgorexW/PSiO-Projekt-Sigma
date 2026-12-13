@@ -1,5 +1,6 @@
 package GUI;
 
+import Simulation.MachinesThread;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
@@ -8,7 +9,8 @@ public class FarmerSimController {
     private Label welcomeText;
 
     @FXML
-    protected void onHelloButtonClick() {
-        welcomeText.setText("Witaj w aplikacji JavaFX!");
+    protected void onManageMachinesClick() {
+        MachinesThread machinesThread = MachinesThread.getInstance();
+        machinesThread.start();
     }
 }
