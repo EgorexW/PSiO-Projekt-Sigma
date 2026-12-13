@@ -53,6 +53,6 @@ public abstract class BasicMachine implements Machine {
     }
 
     private float getReadyState() {
-        return readyState ? 0 : 1;
+        return readyState ? 1 : 0;
     }
 }
