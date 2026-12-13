@@ -21,9 +21,6 @@ public class CommonTraits {
             return Optional.empty();
         }
         var value = machine.executeCommand(foundCommand).tryGetValue();
-        if (value.isPresent()){
-            return Optional.of(value.get() > 0);
-        }
-        return Optional.empty();
+        return value.map(aFloat -> aFloat > 0);
     }
 }
