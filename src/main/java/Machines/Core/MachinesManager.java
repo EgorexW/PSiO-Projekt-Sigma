@@ -10,6 +10,7 @@ public class MachinesManager {
     public MachinesManager() {
         machines = new ArrayList<>();
     }
+
     public void addMachine(Machine machine) {
         machines.add(machine);
     }
