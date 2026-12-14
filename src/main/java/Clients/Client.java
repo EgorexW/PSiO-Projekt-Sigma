@@ -1,9 +1,14 @@
 package Clients;
 
+import Clients.Orders.Order;
+import Clients.Orders.OrderType;
+import Clients.Strategies.OrderStrategy;
+
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
-public class Client {
+public abstract class Client {
     private final String id;
     private String firstName;
     private String lastName;
@@ -12,11 +17,14 @@ public class Client {
     private String cropType;
     private double fieldX;
     private double fieldY;
-    private List<String> machines;
-    private List<String> animals;
-    private List<String> resources;
+    private final List<String> machines;
+    private final List<String> animals;
+    private final List<String> resources;
+    private final List<Order> orders;
+    private OrderStrategy orderStrategy;
 
-    public Client(String id, String firstName, String lastName, double budget, double fieldArea, double fieldX, double fieldY) {
+    protected Client(String id, String firstName, String lastName, double budget,
+                     double fieldArea, double fieldX, double fieldY, OrderStrategy orderStrategy) {
         this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -28,6 +36,36 @@ public class Client {
         this.machines = new ArrayList<>();
         this.animals = new ArrayList<>();
         this.resources = new ArrayList<>();
+        this.orders = new ArrayList<>();
+        this.orderStrategy = orderStrategy;
+    }
+
+    public boolean placeOrder(OrderType type, String itemName, int quantity, double unitPrice) {
+        if (type == null || itemName == null || itemName.isBlank() || quantity <= 0 || unitPrice < 0) {
+            return false;
+        }
+        if (!orderStrategy.canOrder(quantity)) {
+            return false;
+        }
+
+        double finalPrice = orderStrategy.calculatePrice(quantity, unitPrice);
+        if (budget < finalPrice) {
+            return false;
+        }
+
+        budget -= finalPrice;
+        orders.add(new Order(type, itemName, quantity, finalPrice));
+        return true;
+    }
+
+    protected void setOrderStrategy(OrderStrategy orderStrategy) {
+        if (orderStrategy != null) {
+            this.orderStrategy = orderStrategy;
+        }
+    }
+
+    public List<Order> getOrders() {
+        return Collections.unmodifiableList(orders);
     }
 
     public void checkWeather() {
@@ -88,6 +126,10 @@ public class Client {
         this.lastName = lastName;
     }
 
+    public String getFullName() {
+        return firstName + " " + lastName;
+    }
+
     public double getBudget() {
         return budget;
     }
@@ -134,7 +176,7 @@ public class Client {
 
     @Override
     public String toString() {
-        return "Client{" +
+        return getClass().getSimpleName() + "{" +
                 "id='" + id + '\'' +
                 ", firstName='" + firstName + '\'' +
                 ", lastName='" + lastName + '\'' +
@@ -146,6 +188,7 @@ public class Client {
                 ", machines=" + machines +
                 ", animals=" + animals +
                 ", resources=" + resources +
+                ", orders=" + orders +
                 '}';
     }
 }
