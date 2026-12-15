@@ -9,4 +9,6 @@ public interface Machine extends Serializable{
     List<MachineCommand> getCommands();
 
     CommandOutput executeCommand(MachineCommand command);
+
+    void init();
 }

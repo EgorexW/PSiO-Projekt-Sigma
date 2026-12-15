@@ -1,5 +1,6 @@
 package Machines.Content.WeatherStation;
 
+import Machines.Basic.BasicCommand;
 import Machines.Basic.BasicMachine;
 import Machines.Core.CommandOutput;
 import Machines.Helpers.MachineHelpers;
@@ -18,8 +19,8 @@ public class WeatherStation extends BasicMachine {
     }
 
     @Override
-    protected void createCommands() {
-        super.createCommands();
-        addCommand("Read Temperature", this::ReadTemperature);
+    public void init() {
+        super.init();
+        addCommand(new BasicCommand("Read Temperature", this::ReadTemperature));
     }
 }

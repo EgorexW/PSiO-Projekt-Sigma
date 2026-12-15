@@ -1,36 +1,40 @@
 package Machines.Basic;
 
+import Machines.Basic.Components.ReadyStateComponent;
 import Machines.Core.*;
-import Machines.Helpers.MachineHelpers;
 
 import java.io.Serial;
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.List;
-import java.util.function.Supplier;
 
 public abstract class BasicMachine implements Machine {
     private final String name;
     protected transient List<BasicCommand> commands;
-
-    protected boolean readyState = true;
+    protected ReadyStateComponent readyStateComponent = new ReadyStateComponent();
 
     protected BasicMachine(String name) {
         this.name = name;
-        createCommands();
     }
 
-    protected void createCommands() {
+    public void init() {
         commands = new ArrayList<>();
-        addCommand("Get Ready State", EnumSet.of(CommandFlags.ReadyState), this::GetReadyState);
+        initComponent(readyStateComponent);
     }
-    protected void addCommand(String name, EnumSet<CommandFlags> flags, Supplier<CommandOutput> command) {
-        commands.add(new BasicCommand(name, flags, command));
+
+    protected void initComponent(MachineComponent component) {
+        addCommands(component.getCommands());
     }
-    protected void addCommand(String name, Supplier<CommandOutput> command) {
-        addCommand(name, EnumSet.noneOf(CommandFlags.class), command);
+
+    private void addCommands(List<BasicCommand> commands) {
+        for (BasicCommand command : commands) {
+            addCommand(command);
+        }
+    }
+
+    protected void addCommand(BasicCommand command) {
+        commands.add(command);
     }
 
     @Override
@@ -55,17 +59,9 @@ public abstract class BasicMachine implements Machine {
         return basicCommand.execute();
     }
 
-    protected CommandOutput GetReadyState(){
-        return MachineHelpers.commandOutputOf(getReadyState());
-    }
-
-    private float getReadyState() {
-        return readyState ? 1 : 0;
-    }
-
     @Serial
     protected Object readResolve(){
-        createCommands();
+        init();
         return this;
     }
 }
