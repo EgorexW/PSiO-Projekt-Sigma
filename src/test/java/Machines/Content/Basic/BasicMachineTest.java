@@ -21,11 +21,17 @@ public class BasicMachineTest {
 
         TestMachine(String name) {
             super(name);
-            addCommand("Count", this::count);
+            init();
+        }
+
+        @Override
+        public void init() {
+            super.init();
+            addCommand(new BasicCommand("Count", this::count));
         }
 
         void breakDown() {
-            readyState = false;
+            readyStateComponent.setReadyState(false);
         }
 
         private CommandOutput count() {
@@ -79,8 +85,10 @@ public class BasicMachineTest {
     @Test
     void commandAddedWithFlagsExposesThem() {
         var machine = new TestMachine("A") {
-            {
-                addCommand("Fuel", EnumSet.of(CommandFlags.FuelLevel), () -> MachineHelpers.commandOutputOf(1));
+            @Override
+            public void init() {
+                super.init();
+                addCommand(new BasicCommand("Fuel", EnumSet.of(CommandFlags.FuelLevel), () -> MachineHelpers.commandOutputOf(1)));
             }
         };
 

@@ -19,6 +19,10 @@ public class MachinesManagerTest {
         }
 
         @Override
+        public void init() {
+        }
+
+        @Override
         public CommandOutput executeCommand(MachineCommand command) {
             return new CommandOutput();
         }
