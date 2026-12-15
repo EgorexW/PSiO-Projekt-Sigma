@@ -1,9 +1,9 @@
-package Machines.Systems;
+package Machines.Helpers;
 
+import Machines.Basic.BasicCommand;
 import Machines.Basic.BasicMachine;
 import Machines.Core.CommandFlags;
 import Machines.Core.CommandOutput;
-import Machines.Core.MachineHelpers;
 import org.junit.jupiter.api.Test;
 
 import java.util.EnumSet;
@@ -18,21 +18,22 @@ public class FuelSystemTest {
 
         TestMachine() {
             super("Test");
+            init();
         }
 
         TestMachine withCommand(String name, Supplier<CommandOutput> command) {
-            addCommand(name, () -> {
+            addCommand(new BasicCommand(name, () -> {
                 calls++;
                 return command.get();
-            });
+            }));
             return this;
         }
 
         TestMachine withFuelCommand(Supplier<CommandOutput> command) {
-            addCommand("Fuel", EnumSet.of(CommandFlags.FuelLevel), () -> {
+            addCommand(new BasicCommand("Fuel", EnumSet.of(CommandFlags.FuelLevel), () -> {
                 calls++;
                 return command.get();
-            });
+            }));
             return this;
         }
     }
@@ -41,14 +42,14 @@ public class FuelSystemTest {
     void machineWithoutFuelCommandHasNoFuelLevel() {
         var machine = new TestMachine().withCommand("Other", () -> MachineHelpers.commandOutputOf(5));
 
-        assertEquals(Optional.empty(), FuelSystem.GetFuelLevel(machine));
+        assertEquals(Optional.empty(), CommonTraits.GetFuelLevel(machine));
     }
 
     @Test
     void commandsWithoutFuelFlagAreNotExecuted() {
         var machine = new TestMachine().withCommand("Other", () -> MachineHelpers.commandOutputOf(5));
 
-        FuelSystem.GetFuelLevel(machine);
+        CommonTraits.GetFuelLevel(machine);
 
         assertEquals(0, machine.calls);
     }
@@ -59,7 +60,7 @@ public class FuelSystemTest {
                 .withCommand("Other", () -> MachineHelpers.commandOutputOf(5))
                 .withFuelCommand(() -> MachineHelpers.commandOutputOf(0.75f));
 
-        assertEquals(Optional.of(0.75f), FuelSystem.GetFuelLevel(machine));
+        assertEquals(Optional.of(0.75f), CommonTraits.GetFuelLevel(machine));
         assertEquals(1, machine.calls);
     }
 
@@ -67,7 +68,7 @@ public class FuelSystemTest {
     void fuelCommandWithoutValueGivesNoFuelLevel() {
         var machine = new TestMachine().withFuelCommand(CommandOutput::new);
 
-        assertEquals(Optional.empty(), FuelSystem.GetFuelLevel(machine));
+        assertEquals(Optional.empty(), CommonTraits.GetFuelLevel(machine));
     }
 
     @Test
@@ -76,7 +77,7 @@ public class FuelSystemTest {
                 .withFuelCommand(() -> MachineHelpers.commandOutputOf(1))
                 .withFuelCommand(() -> MachineHelpers.commandOutputOf(2));
 
-        assertEquals(Optional.of(1f), FuelSystem.GetFuelLevel(machine));
+        assertEquals(Optional.of(1f), CommonTraits.GetFuelLevel(machine));
         assertEquals(1, machine.calls);
     }
 }
