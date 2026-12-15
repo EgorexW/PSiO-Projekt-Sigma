@@ -1,8 +1,9 @@
 package Machines.Core;
 
+import java.io.Serializable;
 import java.util.List;
 
-public interface Machine {
+public interface Machine extends Serializable{
     String getName();
 
     List<MachineCommand> getCommands();

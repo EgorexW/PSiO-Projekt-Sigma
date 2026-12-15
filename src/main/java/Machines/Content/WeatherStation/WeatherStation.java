@@ -7,7 +7,6 @@ import Machines.Helpers.MachineHelpers;
 public class WeatherStation extends BasicMachine {
     public WeatherStation(String name) {
         super(name);
-        addCommand("Read Temperature", this::ReadTemperature);
     }
 
     private CommandOutput ReadTemperature() {
@@ -16,5 +15,11 @@ public class WeatherStation extends BasicMachine {
 
     public float getTemperature() {
         return 36.6f;
+    }
+
+    @Override
+    protected void createCommands() {
+        super.createCommands();
+        addCommand("Read Temperature", this::ReadTemperature);
     }
 }
