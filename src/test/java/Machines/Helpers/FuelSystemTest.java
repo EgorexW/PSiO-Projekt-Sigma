@@ -1,5 +1,6 @@
 package Machines.Helpers;
 
+import Machines.Basic.BasicCommand;
 import Machines.Basic.BasicMachine;
 import Machines.Core.CommandFlags;
 import Machines.Core.CommandOutput;
@@ -17,21 +18,22 @@ public class FuelSystemTest {
 
         TestMachine() {
             super("Test");
+            init();
         }
 
         TestMachine withCommand(String name, Supplier<CommandOutput> command) {
-            addCommand(name, () -> {
+            addCommand(new BasicCommand(name, () -> {
                 calls++;
                 return command.get();
-            });
+            }));
             return this;
         }
 
         TestMachine withFuelCommand(Supplier<CommandOutput> command) {
-            addCommand("Fuel", EnumSet.of(CommandFlags.FuelLevel), () -> {
+            addCommand(new BasicCommand("Fuel", EnumSet.of(CommandFlags.FuelLevel), () -> {
                 calls++;
                 return command.get();
-            });
+            }));
             return this;
         }
     }

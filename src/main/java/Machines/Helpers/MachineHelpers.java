@@ -11,10 +11,11 @@ public class MachineHelpers {
         commandOutput.setValue(value);
         return commandOutput;
     }
+
     public static MachineCommand findCommandOfFlag(Machine machine, CommandFlags flag) {
         var commands = machine.getCommands();
         MachineCommand foundCommand = null;
-        for(var command : commands){
+        for (var command : commands) {
             if (!command.getFlags().contains(flag)) {
                 continue;
             }
