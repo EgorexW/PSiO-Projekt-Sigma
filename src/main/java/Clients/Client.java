@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public abstract class Client {
+public abstract class Client implements Comparable<Client> {
     private final String id;
     private String firstName;
     private String lastName;
@@ -38,6 +38,14 @@ public abstract class Client {
         this.resources = new ArrayList<>();
         this.orders = new ArrayList<>();
         this.orderStrategy = orderStrategy;
+    }
+    @Override
+    public int compareTo(Client other) {
+        int lastNameComparison = this.lastName.compareToIgnoreCase(other.lastName);
+        if (lastNameComparison != 0) {
+            return lastNameComparison;
+        }
+        return this.firstName.compareToIgnoreCase(other.firstName);
     }
 
     public boolean placeOrder(OrderType type, String itemName, int quantity, double unitPrice) {
