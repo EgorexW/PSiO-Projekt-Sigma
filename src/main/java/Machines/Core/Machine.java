@@ -10,5 +10,7 @@ public interface Machine extends Serializable{
 
     CommandOutput executeCommand(MachineCommand command);
 
-    void init();
+    default void init(){
+
+    }
 }
