@@ -1,7 +1,10 @@
 package Machines.Basic;
 
 import Machines.Basic.Components.ReadyStateComponent;
-import Machines.Core.*;
+import Machines.Core.CommandErrors;
+import Machines.Core.CommandOutput;
+import Machines.Core.Machine;
+import Machines.Core.MachineCommand;
 
 import java.io.Serial;
 import java.util.ArrayList;
@@ -55,12 +58,12 @@ public abstract class BasicMachine implements Machine {
         if (!commands.contains(command)) {
             return new CommandOutput(EnumSet.of(CommandErrors.NotRecognized));
         }
-        var basicCommand = (BasicCommand)command;
+        var basicCommand = (BasicCommand) command;
         return basicCommand.execute();
     }
 
     @Serial
-    protected Object readResolve(){
+    protected Object readResolve() {
         init();
         return this;
     }

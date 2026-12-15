@@ -7,17 +7,17 @@ import Machines.Core.MachineCommand;
 import java.util.Optional;
 
 public class CommonTraits {
-    public static Optional<Float> GetFuelLevel(Machine machine){
+    public static Optional<Float> GetFuelLevel(Machine machine) {
         MachineCommand foundCommand = MachineHelpers.findCommandOfFlag(machine, CommandFlags.FuelLevel);
-        if (foundCommand == null){
+        if (foundCommand == null) {
             return Optional.empty();
         }
         return machine.executeCommand(foundCommand).tryGetValue();
     }
 
-    public static Optional<Boolean> GetReadyState(Machine machine){
+    public static Optional<Boolean> GetReadyState(Machine machine) {
         MachineCommand foundCommand = MachineHelpers.findCommandOfFlag(machine, CommandFlags.ReadyState);
-        if (foundCommand == null){
+        if (foundCommand == null) {
             return Optional.empty();
         }
         var value = machine.executeCommand(foundCommand).tryGetValue();

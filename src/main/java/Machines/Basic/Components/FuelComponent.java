@@ -20,6 +20,7 @@ public class FuelComponent implements MachineComponent {
     public float getFuelLevel() {
         return fuelLevel;
     }
+
     public void changeFuelLevel(float change) {
         fuelLevel = Math.clamp(fuelLevel + change, 0, 1);
     }
@@ -31,7 +32,7 @@ public class FuelComponent implements MachineComponent {
     @Override
     public List<BasicCommand> getCommands() {
         var list = new ArrayList<BasicCommand>();
-        list.add(        new BasicCommand("Get fuel level",
+        list.add(new BasicCommand("Get fuel level",
                 EnumSet.of(CommandFlags.FuelLevel),
                 this::getFuelLevelCommand));
         return list;

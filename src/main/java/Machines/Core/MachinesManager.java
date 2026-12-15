@@ -11,6 +11,7 @@ public class MachinesManager implements Serializable {
     public MachinesManager() {
         machines = new ArrayList<>();
     }
+
     public void addMachine(Machine machine) {
         machine.init();
         machines.add(machine);

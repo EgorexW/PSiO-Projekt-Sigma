@@ -14,11 +14,12 @@ public class BasicCommand implements MachineCommand {
     EnumSet<CommandFlags> flags;
     Supplier<CommandOutput> func;
 
-    public BasicCommand(String name, EnumSet<CommandFlags> flags, Supplier<CommandOutput> func){
+    public BasicCommand(String name, EnumSet<CommandFlags> flags, Supplier<CommandOutput> func) {
         this.name = name;
         this.flags = flags;
         this.func = func;
     }
+
     public BasicCommand(String name, Supplier<CommandOutput> func) {
         this(name, EnumSet.noneOf(CommandFlags.class), func);
     }
@@ -33,7 +34,7 @@ public class BasicCommand implements MachineCommand {
         return Collections.unmodifiableSet(flags);
     }
 
-    public CommandOutput execute(){
+    public CommandOutput execute() {
         return func.get();
     }
 }
