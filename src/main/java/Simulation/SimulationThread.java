@@ -11,21 +11,19 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 
 public class SimulationThread extends SimThread {
-    private static volatile SimulationThread instance;
     private volatile boolean running = true;
+
+    private static volatile Farm farm;
+    private static volatile SimulationThread instance;
 
     private static final long TARGET_TPS = 20;
     private static final long STEP_NANOS = TimeUnit.SECONDS.toNanos(1) / TARGET_TPS;
-
     private static final long CHANGE_INTERVAL_NANOS = TimeUnit.SECONDS.toNanos(10);
 
     private long changeCount = 0;
 
-    private static volatile Farm farm;
-
     private volatile Machine chosenMachine;
     private volatile MachineCommand chosenCommand;
-
     private volatile Consumer<List<Machine>> machinesConsumer = s -> {};
     private volatile Consumer<List<MachineCommand>> commandsConsumer = s -> {};
 
@@ -94,6 +92,10 @@ public class SimulationThread extends SimThread {
         }
     }
 
+    public static Farm getFarm() {
+        return farm;
+    }
+
     private void stepSimulation(long deltaNanos) {
         changeCount++;
         log("Iteracja symulacji #" + changeCount + " (co " + TimeUnit.NANOSECONDS.toSeconds(deltaNanos) + " s)");
@@ -112,25 +114,38 @@ public class SimulationThread extends SimThread {
     public Machine getChosenMachine() {
         return chosenMachine;
     }
-    public MachineCommand getChosenCommand() { return chosenCommand; }
 
-    public static Farm getFarm() {
-        return farm;
+    public MachineCommand getChosenCommand() {
+        return chosenCommand;
     }
 
     public void setChosenMachine(Machine chosenMachine) {
-        this.chosenMachine = chosenMachine;
+        synchronized (this) {
+            this.chosenMachine = chosenMachine;
+        }
         publishStateSnapshot();
     }
 
     public void setChosenCommand(MachineCommand chosenCommand) {
-        this.chosenCommand = chosenCommand;
+        synchronized (this) {
+            this.chosenCommand = chosenCommand;
+        }
         publishStateSnapshot();
     }
 
     public void setCommandsConsumer(Consumer<List<MachineCommand>> listener) {
-        commandsConsumer = listener;
+        List<MachineCommand> snapshot = null;
+        synchronized (this) {
+            commandsConsumer = listener != null ? listener : s -> {};
+            if (chosenMachine != null) {
+                snapshot = List.copyOf(chosenMachine.getCommands());
+            }
+        }
+        if (snapshot != null) {
+            commandsConsumer.accept(snapshot);
+        }
     }
+
 
     private List<Machine> getMachinesSnapshot() {
         Farm currentFarm = SimulationThread.farm;
@@ -140,7 +155,10 @@ public class SimulationThread extends SimThread {
         return List.copyOf(currentFarm.getMachinesManager().getMachines());
     }
 
-    // TODO: rozważyć czy ma byc public
+    private void cleanup() {
+        // TODO: serializacja tu bedzie do plikow i wylaczanie wątku potem
+    }
+
     public void publishStateSnapshot() {
         machinesConsumer.accept(getMachinesSnapshot());
 
@@ -148,10 +166,5 @@ public class SimulationThread extends SimThread {
         if (currentMachine != null) {
             commandsConsumer.accept(currentMachine.getCommands());
         }
-    }
-
-
-    private void cleanup() {
-        // TODO: serializacja tu bedzie do plikow i wylaczanie wątku potem
     }
 }
