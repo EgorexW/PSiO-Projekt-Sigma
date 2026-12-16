@@ -1,8 +1,14 @@
 package Simulation;
 
 import Farm.Farm;
+import Farm.Owner;
+import Machines.Content.WeatherStation.WeatherStation;
+import Machines.Core.Machine;
+import Machines.Helpers.MachineHelpers;
 
+import java.util.List;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Consumer;
 
 public class SimulationThread extends SimThread {
     private static volatile SimulationThread instance;
@@ -11,8 +17,22 @@ public class SimulationThread extends SimThread {
     private static final long TARGET_TPS = 20;
     private static final long STEP_NANOS = TimeUnit.SECONDS.toNanos(1) / TARGET_TPS;
 
+    private static final long CHANGE_INTERVAL_NANOS = TimeUnit.SECONDS.toNanos(10);
+
+    private long changeCount = 0;
+
+    public static volatile Farm farm;
+
+    // SimulationThread
+    private volatile Consumer<List<Machine>> machinesConsumer = s -> {};
+
     private SimulationThread() {
         log("Tworzę główny wątek symulatora...");
+
+        Owner owner = new Owner("OwnerTester");
+        SimulationThread.farm = Farm.getInstance(owner, "TestFarm", 10, 10);
+
+        farm.getMachinesManager().addMachine(new WeatherStation("TestStacjaPogodowa"));
     }
 
     public static SimulationThread getInstance() {
@@ -38,13 +58,18 @@ public class SimulationThread extends SimThread {
         try {
             super.run();
 
-            Owner owner = Owner.getInstance();
-            Farm farm = Farm.getInstance()
+            long nextChangeAt = System.nanoTime() + CHANGE_INTERVAL_NANOS;
 
             while (running && !Thread.currentThread().isInterrupted()) {
                 long start = System.nanoTime();
 
-                stepSimulation(STEP_NANOS);
+                machinesConsumer.accept(SimulationThread.farm.getMachinesManager().getMachines());
+
+                if (start - nextChangeAt >= 0) {
+                    stepSimulation(CHANGE_INTERVAL_NANOS);
+                    nextChangeAt += CHANGE_INTERVAL_NANOS;
+                }
+
                 publishStateSnapshot();
 
                 long elapsed = System.nanoTime() - start;
@@ -64,14 +89,20 @@ public class SimulationThread extends SimThread {
     }
 
     private void stepSimulation(long deltaNanos) {
+        changeCount++;
+        log("Zmiana #" + changeCount + " (co " + TimeUnit.NANOSECONDS.toSeconds(deltaNanos) + " s)");
+        // Tutaj logika zmiany stanu farmy
+    }
 
+    public void setMachinesConsumer(Consumer<List<Machine>> listener) {
+        machinesConsumer = listener;
     }
 
     private void publishStateSnapshot() {
-        // Opcjonalna publikacja aktualnego stanu dla UI
+        machinesConsumer.accept(SimulationThread.farm.getMachinesManager().getMachines());
     }
 
     private void cleanup() {
-        // Sprzątanie zasobów po zatrzymaniu wątku
+        // tu zapisujemy do plikow ostatni raz, chyba
     }
 }

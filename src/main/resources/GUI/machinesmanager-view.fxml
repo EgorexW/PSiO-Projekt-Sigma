@@ -16,12 +16,12 @@
 
     <Label fx:id="titleLabel" text="Panel zarządzania maszynami"/>
 
-    <Button fx:id="showMachinesButton"
-            text="Pokaż dostępne maszyny"
-            onAction="#handleShowMachines"/>
-
     <HBox spacing="12.0" alignment="TOP_LEFT" VBox.vgrow="ALWAYS">
         <ListView fx:id="machinesListView"
+                  HBox.hgrow="ALWAYS"
+                  VBox.vgrow="ALWAYS"/>
+
+        <ListView fx:id="commandsListView"
                   HBox.hgrow="ALWAYS"
                   VBox.vgrow="ALWAYS"/>
 

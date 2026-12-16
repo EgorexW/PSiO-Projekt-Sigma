@@ -5,6 +5,9 @@ import Machines.Core.CommandOutput;
 import Machines.Core.Machine;
 import Machines.Core.MachineCommand;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class MachineHelpers {
     public static CommandOutput commandOutputOf(float value) {
         var commandOutput = new CommandOutput();
@@ -22,5 +25,12 @@ public class MachineHelpers {
             break;
         }
         return foundCommand;
+    }
+    public static List<String> listMachinesToString(List<Machine> listMachines) {
+        List<String> listStrings = new ArrayList<>();
+        for (Machine m : listMachines) {
+            listStrings.add(m.getName());
+        }
+        return listStrings;
     }
 }

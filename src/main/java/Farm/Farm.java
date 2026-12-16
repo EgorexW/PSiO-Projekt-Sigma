@@ -18,6 +18,8 @@ public class Farm {
         this.name = name;
         this.size_x = size_x;
         this.size_y = size_y;
+
+        this.machinesManager = new MachinesManager();
     }
 
     public static Farm getInstance(Owner owner, String name, int size_x,  int size_y) {
