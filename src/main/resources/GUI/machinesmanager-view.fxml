@@ -14,7 +14,15 @@
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
     </padding>
 
-    <Label fx:id="titleLabel" text="Panel zarządzania maszynami"/>
+    <HBox spacing="12.0" alignment="TOP_LEFT" VBox.vgrow="ALWAYS">
+        <Label fx:id="titleLabel" text="Panel zarządzania maszynami"/>
+
+        <Button fx:id="addMachineButton"
+                text="Dodaj maszynę (TODO: CUSTOM)"
+                onAction="#handleAddMachineButton"/>
+
+        <Label fx:id="commandStatusLabel" text="Tu pojawi się status wykonanej komendy"/>
+    </HBox>
 
     <HBox spacing="12.0" alignment="TOP_LEFT" VBox.vgrow="ALWAYS">
         <ListView fx:id="machinesListView"

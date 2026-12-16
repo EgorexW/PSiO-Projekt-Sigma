@@ -5,7 +5,6 @@ import Farm.Owner;
 import Machines.Content.WeatherStation.WeatherStation;
 import Machines.Core.Machine;
 import Machines.Core.MachineCommand;
-import Machines.Helpers.MachineHelpers;
 
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -22,9 +21,10 @@ public class SimulationThread extends SimThread {
 
     private long changeCount = 0;
 
-    public static volatile Farm farm;
+    private static volatile Farm farm;
 
     private volatile Machine chosenMachine;
+    private volatile MachineCommand chosenCommand;
 
     private volatile Consumer<List<Machine>> machinesConsumer = s -> {};
     private volatile Consumer<List<MachineCommand>> commandsConsumer = s -> {};
@@ -63,22 +63,17 @@ public class SimulationThread extends SimThread {
 
             long nextChangeAt = System.nanoTime() + CHANGE_INTERVAL_NANOS;
 
+            publishStateSnapshot();
+
             while (running && !Thread.currentThread().isInterrupted()) {
                 long start = System.nanoTime();
-
-                machinesConsumer.accept(SimulationThread.farm.getMachinesManager().getMachines());
-
-
-                if (this.chosenMachine != null)
-                    commandsConsumer.accept(this.chosenMachine.getCommands());
 
                 try {
                     if (start - nextChangeAt >= 0) {
                         stepSimulation(CHANGE_INTERVAL_NANOS);
                         nextChangeAt += CHANGE_INTERVAL_NANOS;
+                        publishStateSnapshot();
                     }
-
-                    publishStateSnapshot();
                 } catch (Exception tickError) {
                     tickError.printStackTrace();
                 }
@@ -106,11 +101,21 @@ public class SimulationThread extends SimThread {
     }
 
     public void setMachinesConsumer(Consumer<List<Machine>> listener) {
-        machinesConsumer = listener;
+        List<Machine> snapshot;
+        synchronized (this) {
+            machinesConsumer = listener != null ? listener : s -> {};
+            snapshot = getMachinesSnapshot();
+        }
+        machinesConsumer.accept(snapshot);
     }
 
     public Machine getChosenMachine() {
         return chosenMachine;
+    }
+    public MachineCommand getChosenCommand() { return chosenCommand; }
+
+    public static Farm getFarm() {
+        return farm;
     }
 
     public void setChosenMachine(Machine chosenMachine) {
@@ -118,15 +123,33 @@ public class SimulationThread extends SimThread {
         publishStateSnapshot();
     }
 
+    public void setChosenCommand(MachineCommand chosenCommand) {
+        this.chosenCommand = chosenCommand;
+        publishStateSnapshot();
+    }
+
     public void setCommandsConsumer(Consumer<List<MachineCommand>> listener) {
         commandsConsumer = listener;
     }
 
-    private void publishStateSnapshot() {
-        machinesConsumer.accept(SimulationThread.farm.getMachinesManager().getMachines());
-        if (this.chosenMachine != null)
-            commandsConsumer.accept(this.chosenMachine.getCommands());
+    private List<Machine> getMachinesSnapshot() {
+        Farm currentFarm = SimulationThread.farm;
+        if (currentFarm == null) {
+            return List.of();
+        }
+        return List.copyOf(currentFarm.getMachinesManager().getMachines());
     }
+
+    // TODO: rozważyć czy ma byc public
+    public void publishStateSnapshot() {
+        machinesConsumer.accept(getMachinesSnapshot());
+
+        Machine currentMachine = this.chosenMachine;
+        if (currentMachine != null) {
+            commandsConsumer.accept(currentMachine.getCommands());
+        }
+    }
+
 
     private void cleanup() {
         // TODO: serializacja tu bedzie do plikow i wylaczanie wątku potem
