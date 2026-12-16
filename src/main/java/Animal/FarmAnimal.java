@@ -1,3 +1,5 @@
+package Animal;
+
 abstract public class FarmAnimal extends Animal {
 
     /*Nazwy składowych i klas są karkołomne jak gwint, poźniej się poprawi najwyżej*/

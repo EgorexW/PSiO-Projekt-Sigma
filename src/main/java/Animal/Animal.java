@@ -1,3 +1,4 @@
+package Animal;
 abstract public class Animal {
 
     private char sex;

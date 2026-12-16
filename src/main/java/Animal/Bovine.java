@@ -1,4 +1,4 @@
-
+package Animal;
 
 public class Bovine extends SlaughterAnimal {
 /*klasa bardzo okrojona, resztę wraz z innymi klasami (Koty,Psy itp.) doda się potem) */

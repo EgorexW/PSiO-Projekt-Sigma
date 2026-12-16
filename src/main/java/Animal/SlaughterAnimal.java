@@ -1,12 +1,20 @@
+package Animal;
+
 abstract public class SlaughterAnimal extends Animal{
 
     /*nazwa klasy za bardzo mi nie leży */
+
     private double amount;
+    private SlaughterMethod method;
 
     public SlaughterAnimal(char sex, String breed, int age, boolean vaccinated, boolean alive, double amount){
         super(sex, breed, age, vaccinated, alive);
         this.amount=amount;
 
+    }
+
+    public void setMethod(SlaughterMethod method){
+        this.method=method;
     }
 
     public double getAmount() {
@@ -30,4 +38,9 @@ abstract public class SlaughterAnimal extends Animal{
         }
         else return false;
     }
+
+    public void proceedWithSlaughter(){
+        method.slaughterAnimal(this);
+    }
+
 }

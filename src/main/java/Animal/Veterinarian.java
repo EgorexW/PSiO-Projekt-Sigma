@@ -1,3 +1,5 @@
+package Animal;
+
 public class Veterinarian {
 
     public static void vaccinate(Animal a){

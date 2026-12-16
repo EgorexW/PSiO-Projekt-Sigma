@@ -1,3 +1,5 @@
+package Animal;
+
 public class Collar {
 
     public String colour;

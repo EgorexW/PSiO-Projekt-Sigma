@@ -1,3 +1,5 @@
+package Animal;
+
 public class Dog extends FarmAnimal {
      private String specialization; /* czy myśliwski, pasterski itp.*/
 
