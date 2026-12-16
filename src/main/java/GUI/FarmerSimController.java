@@ -1,6 +1,5 @@
 package GUI;
 
-import Simulation.MachinesThread;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
@@ -10,7 +9,6 @@ public class FarmerSimController {
 
     @FXML
     protected void onManageMachinesClick() {
-        MachinesThread machinesThread = MachinesThread.getInstance();
-        machinesThread.start();
+        MachinesManagerWnd.open();
     }
 }
