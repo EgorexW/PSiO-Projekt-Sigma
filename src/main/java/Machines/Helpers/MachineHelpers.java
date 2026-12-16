@@ -1,10 +1,8 @@
 package Machines.Helpers;
 
-import Machines.Core.CommandFlags;
-import Machines.Core.CommandOutput;
-import Machines.Core.Machine;
-import Machines.Core.MachineCommand;
+import Machines.Core.*;
 
+import java.lang.classfile.instruction.DiscontinuedInstruction;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,11 +24,17 @@ public class MachineHelpers {
         }
         return foundCommand;
     }
-    public static List<String> listMachinesToString(List<Machine> listMachines) {
+    public static <T> List<String> listToString(List<T> items) {
         List<String> listStrings = new ArrayList<>();
-        for (Machine m : listMachines) {
-            listStrings.add(m.getName());
+        if (items == null) {
+            return listStrings;
+        }
+        for (T item : items) {
+            if (item instanceof Nameable named) {
+                listStrings.add(named.getName());
+            }
         }
         return listStrings;
     }
+
 }

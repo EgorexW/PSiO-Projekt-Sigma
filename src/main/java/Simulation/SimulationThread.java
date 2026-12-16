@@ -4,6 +4,7 @@ import Farm.Farm;
 import Farm.Owner;
 import Machines.Content.WeatherStation.WeatherStation;
 import Machines.Core.Machine;
+import Machines.Core.MachineCommand;
 import Machines.Helpers.MachineHelpers;
 
 import java.util.List;
@@ -23,8 +24,10 @@ public class SimulationThread extends SimThread {
 
     public static volatile Farm farm;
 
-    // SimulationThread
+    private volatile Machine chosenMachine;
+
     private volatile Consumer<List<Machine>> machinesConsumer = s -> {};
+    private volatile Consumer<List<MachineCommand>> commandsConsumer = s -> {};
 
     private SimulationThread() {
         log("Tworzę główny wątek symulatora...");
@@ -65,12 +68,20 @@ public class SimulationThread extends SimThread {
 
                 machinesConsumer.accept(SimulationThread.farm.getMachinesManager().getMachines());
 
-                if (start - nextChangeAt >= 0) {
-                    stepSimulation(CHANGE_INTERVAL_NANOS);
-                    nextChangeAt += CHANGE_INTERVAL_NANOS;
-                }
 
-                publishStateSnapshot();
+                if (this.chosenMachine != null)
+                    commandsConsumer.accept(this.chosenMachine.getCommands());
+
+                try {
+                    if (start - nextChangeAt >= 0) {
+                        stepSimulation(CHANGE_INTERVAL_NANOS);
+                        nextChangeAt += CHANGE_INTERVAL_NANOS;
+                    }
+
+                    publishStateSnapshot();
+                } catch (Exception tickError) {
+                    tickError.printStackTrace();
+                }
 
                 long elapsed = System.nanoTime() - start;
                 long sleepNanos = STEP_NANOS - elapsed;
@@ -90,19 +101,34 @@ public class SimulationThread extends SimThread {
 
     private void stepSimulation(long deltaNanos) {
         changeCount++;
-        log("Zmiana #" + changeCount + " (co " + TimeUnit.NANOSECONDS.toSeconds(deltaNanos) + " s)");
-        // Tutaj logika zmiany stanu farmy
+        log("Iteracja symulacji #" + changeCount + " (co " + TimeUnit.NANOSECONDS.toSeconds(deltaNanos) + " s)");
+        // TODO: logika zmian w farmie
     }
 
     public void setMachinesConsumer(Consumer<List<Machine>> listener) {
         machinesConsumer = listener;
     }
 
+    public Machine getChosenMachine() {
+        return chosenMachine;
+    }
+
+    public void setChosenMachine(Machine chosenMachine) {
+        this.chosenMachine = chosenMachine;
+        publishStateSnapshot();
+    }
+
+    public void setCommandsConsumer(Consumer<List<MachineCommand>> listener) {
+        commandsConsumer = listener;
+    }
+
     private void publishStateSnapshot() {
         machinesConsumer.accept(SimulationThread.farm.getMachinesManager().getMachines());
+        if (this.chosenMachine != null)
+            commandsConsumer.accept(this.chosenMachine.getCommands());
     }
 
     private void cleanup() {
-        // tu zapisujemy do plikow ostatni raz, chyba
+        // TODO: serializacja tu bedzie do plikow i wylaczanie wątku potem
     }
 }
