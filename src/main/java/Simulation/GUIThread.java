@@ -1,7 +1,6 @@
 package Simulation;
 
 import GUI.FarmerSim;
-import GUI.MachinesManager;
 import javafx.application.Application;
 
 public class GUIThread extends SimThread {

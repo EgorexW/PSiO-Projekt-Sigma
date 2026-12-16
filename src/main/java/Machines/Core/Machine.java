@@ -3,7 +3,7 @@ package Machines.Core;
 import java.io.Serializable;
 import java.util.List;
 
-public interface Machine extends Serializable {
+public interface Machine extends Nameable, Serializable {
     String getName();
 
     List<MachineCommand> getCommands();

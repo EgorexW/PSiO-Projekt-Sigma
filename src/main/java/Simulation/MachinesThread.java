@@ -1,6 +1,6 @@
 package Simulation;
 
-import GUI.MachinesManager;
+import GUI.MachinesManagerWnd;
 
 public class MachinesThread extends SimThread {
     private static volatile MachinesThread instance;
@@ -26,7 +26,7 @@ public class MachinesThread extends SimThread {
     public void run() {
         try {
             super.run();
-            MachinesManager.open();
+            MachinesManagerWnd.open();
         } catch (Exception e) {
             e.printStackTrace();
         } finally {

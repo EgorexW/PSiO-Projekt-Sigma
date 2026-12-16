@@ -1,4 +1,5 @@
 import Simulation.GUIThread;
+import Simulation.SimulationThread;
 
 public class Main {
     public static void log(String message) {
@@ -7,7 +8,8 @@ public class Main {
 
     public static void main(String[] args) {
         log("Ładowanie symulatora w toku...");
-        GUIThread guiThread = GUIThread.getInstance();
-        guiThread.start();
+        SimulationThread.getInstance().start();
+        if (SimulationThread.getInstance().isAlive())
+            GUIThread.getInstance().start();
     }
 }
