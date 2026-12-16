@@ -4,7 +4,11 @@ import Machines.Basic.BasicMachine;
 import Machines.Core.CommandOutput;
 import Machines.Helpers.MachineHelpers;
 
-public class WeatherStation extends BasicMachine {
+import WeatherSystem.Weather;
+import WeatherSystem.Observer;
+
+public class WeatherStation extends BasicMachine implements Observer {
+    Weather weatherData;
     public WeatherStation(String name) {
         super(name);
         addCommand("Read Temperature", this::ReadTemperature);
@@ -15,6 +19,12 @@ public class WeatherStation extends BasicMachine {
     }
 
     public float getTemperature() {
-        return 36.6f;
+        return (float) weatherData.getTemperature();
+    }
+
+    @Override
+    public void update(Weather w)
+    {
+        weatherData = w;
     }
 }
