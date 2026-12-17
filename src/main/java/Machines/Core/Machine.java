@@ -1,5 +1,7 @@
 package Machines.Core;
 
+import Others.Nameable;
+
 import java.io.Serializable;
 import java.util.List;
 

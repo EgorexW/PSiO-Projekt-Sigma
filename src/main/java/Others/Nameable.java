@@ -1,4 +1,4 @@
-package Machines.Core;
+package Others;
 
 public interface Nameable {
     String getName();

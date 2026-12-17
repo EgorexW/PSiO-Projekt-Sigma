@@ -1,5 +1,7 @@
 package Machines.Core;
 
+import Others.Nameable;
+
 import java.util.Set;
 
 public interface MachineCommand extends Nameable {
