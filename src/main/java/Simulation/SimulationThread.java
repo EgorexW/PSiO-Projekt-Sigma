@@ -99,12 +99,15 @@ public class SimulationThread extends SimThread {
     private void stepSimulation(long deltaNanos) {
         changeCount++;
         log("Iteracja symulacji #" + changeCount + " (co " + TimeUnit.NANOSECONDS.toSeconds(deltaNanos) + " s)");
-        // TODO: logika zmian w farmie
+        // TODO: Logika zmian na farmie
     }
 
     public void setMachinesConsumer(Consumer<List<Machine>> listener) {
+        /**
+         *  Ustawiamy zachowanie machinesConsumer na umawianą już aktualizację ListView
+         * */
         List<Machine> snapshot;
-        synchronized (this) {
+        synchronized (this) {   // Tylko jeden wątek na raz może wykonać ten kod
             machinesConsumer = listener != null ? listener : s -> {};
             snapshot = getMachinesSnapshot();
         }
@@ -123,6 +126,7 @@ public class SimulationThread extends SimThread {
         synchronized (this) {
             this.chosenMachine = chosenMachine;
         }
+        //  PublishStateSnapshot w celu aktualizacji GUI
         publishStateSnapshot();
     }
 
@@ -148,6 +152,7 @@ public class SimulationThread extends SimThread {
 
 
     private List<Machine> getMachinesSnapshot() {
+        // Jeśli farma nie istnieje, to zwracamy pustą listę
         Farm currentFarm = SimulationThread.farm;
         if (currentFarm == null) {
             return List.of();
@@ -156,7 +161,7 @@ public class SimulationThread extends SimThread {
     }
 
     private void cleanup() {
-        // TODO: serializacja tu bedzie do plikow i wylaczanie wątku potem
+        // TODO: Zapis danych do plików
     }
 
     public void publishStateSnapshot() {
