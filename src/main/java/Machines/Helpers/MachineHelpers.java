@@ -1,9 +1,10 @@
 package Machines.Helpers;
 
-import Machines.Core.CommandFlags;
-import Machines.Core.CommandOutput;
-import Machines.Core.Machine;
-import Machines.Core.MachineCommand;
+import Machines.Core.*;
+
+import java.lang.classfile.instruction.DiscontinuedInstruction;
+import java.util.ArrayList;
+import java.util.List;
 
 public class MachineHelpers {
     public static CommandOutput commandOutputOf(float value) {
@@ -11,10 +12,11 @@ public class MachineHelpers {
         commandOutput.setValue(value);
         return commandOutput;
     }
+
     public static MachineCommand findCommandOfFlag(Machine machine, CommandFlags flag) {
         var commands = machine.getCommands();
         MachineCommand foundCommand = null;
-        for(var command : commands){
+        for (var command : commands) {
             if (!command.getFlags().contains(flag)) {
                 continue;
             }
@@ -23,4 +25,17 @@ public class MachineHelpers {
         }
         return foundCommand;
     }
+    public static <T> List<String> listToString(List<T> items) {
+        List<String> listStrings = new ArrayList<>();
+        if (items == null) {
+            return listStrings;
+        }
+        for (T item : items) {
+            if (item instanceof Nameable named) {
+                listStrings.add(named.getName());
+            }
+        }
+        return listStrings;
+    }
+
 }

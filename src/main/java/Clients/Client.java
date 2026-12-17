@@ -3,6 +3,7 @@ package Clients;
 import Clients.Orders.Order;
 import Clients.Orders.OrderType;
 import Clients.Strategies.OrderStrategy;
+import Crops.CropType;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -14,7 +15,7 @@ public abstract class Client implements Comparable<Client> {
     private String lastName;
     private double budget;
     private double fieldArea;
-    private String cropType;
+    private CropType cropType;
     private double fieldX;
     private double fieldY;
     private final List<String> machines;
@@ -30,7 +31,7 @@ public abstract class Client implements Comparable<Client> {
         this.lastName = lastName;
         this.budget = budget;
         this.fieldArea = fieldArea;
-        this.cropType = "None";
+        this.cropType = null;
         this.fieldX = fieldX;
         this.fieldY = fieldY;
         this.machines = new ArrayList<>();
@@ -39,6 +40,7 @@ public abstract class Client implements Comparable<Client> {
         this.orders = new ArrayList<>();
         this.orderStrategy = orderStrategy;
     }
+
     @Override
     public int compareTo(Client other) {
         int lastNameComparison = this.lastName.compareToIgnoreCase(other.lastName);
@@ -154,11 +156,11 @@ public abstract class Client implements Comparable<Client> {
         this.fieldArea = fieldArea;
     }
 
-    public String getCropType() {
+    public CropType getCropType() {
         return cropType;
     }
 
-    public void setCropType(String cropType) {
+    public void setCropType(CropType cropType) {
         this.cropType = cropType;
     }
 
@@ -190,7 +192,7 @@ public abstract class Client implements Comparable<Client> {
                 ", lastName='" + lastName + '\'' +
                 ", budget=" + budget +
                 ", fieldArea=" + fieldArea +
-                ", cropType='" + cropType + '\'' +
+                ", cropType=" + cropType +
                 ", fieldX=" + fieldX +
                 ", fieldY=" + fieldY +
                 ", machines=" + machines +

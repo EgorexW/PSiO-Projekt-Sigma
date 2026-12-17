@@ -10,6 +10,14 @@ public class CommandOutput {
 
     private Float value;
 
+    public CommandOutput() {
+        this(EnumSet.noneOf(CommandErrors.class));
+    }
+
+    public CommandOutput(EnumSet<CommandErrors> errors) {
+        this.errors = errors;
+    }
+
     public void setValue(float value) {
         this.value = value;
     }
@@ -17,14 +25,8 @@ public class CommandOutput {
     public Optional<Float> tryGetValue() {
         return Optional.ofNullable(value);
     }
-    public CommandOutput (){
-        this(EnumSet.noneOf(CommandErrors.class));
-    }
-    public CommandOutput (EnumSet<CommandErrors> errors) {
-        this.errors = errors;
-    }
 
     public Set<CommandErrors> getErrors() {
-        return  Collections.unmodifiableSet(errors);
+        return Collections.unmodifiableSet(errors);
     }
 }

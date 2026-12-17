@@ -14,10 +14,10 @@ public class MachineSorters {
     }
 
     public static List<Machine> SortByFuel(List<Machine> machines) {
-        return SortBy(machines,  m -> CommonTraits.GetFuelLevel(m).orElse(0f));
+        return SortBy(machines, m -> CommonTraits.GetFuelLevel(m).orElse(0f));
     }
 
-    public static List<Machine> SortByReadyState(List<Machine> machines){
-        return SortBy(machines,  m -> CommonTraits.GetReadyState(m).orElse(false));
+    public static List<Machine> SortByReadyState(List<Machine> machines) {
+        return SortBy(machines, m -> CommonTraits.GetReadyState(m).orElse(false));
     }
 }
