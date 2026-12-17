@@ -61,15 +61,18 @@ public class SimulationThread extends SimThread {
 
             long nextChangeAt = System.nanoTime() + CHANGE_INTERVAL_NANOS;
 
+            // Pierwsza aktualizacja
             publishStateSnapshot();
 
             while (running && !Thread.currentThread().isInterrupted()) {
                 long start = System.nanoTime();
 
                 try {
+                    // Jeśli minęła chwila od startu, wywołujemy stepSimulation()
                     if (start - nextChangeAt >= 0) {
                         stepSimulation(CHANGE_INTERVAL_NANOS);
                         nextChangeAt += CHANGE_INTERVAL_NANOS;
+                        // ... i publikujemy snapshot
                         publishStateSnapshot();
                     }
                 } catch (Exception tickError) {
@@ -79,6 +82,7 @@ public class SimulationThread extends SimThread {
                 long elapsed = System.nanoTime() - start;
                 long sleepNanos = STEP_NANOS - elapsed;
                 if (sleepNanos > 0) {
+                    // Tego trochę nie rozumiem
                     Thread.sleep(sleepNanos / 1_000_000L, (int) (sleepNanos % 1_000_000L));
                 }
             }
