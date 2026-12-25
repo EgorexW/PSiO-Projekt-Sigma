@@ -61,15 +61,18 @@ public class SimulationThread extends SimThread {
 
             long nextChangeAt = System.nanoTime() + CHANGE_INTERVAL_NANOS;
 
+            // Pierwsza aktualizacja
             publishStateSnapshot();
 
             while (running && !Thread.currentThread().isInterrupted()) {
                 long start = System.nanoTime();
 
                 try {
+                    // Jeśli minęła chwila od startu, wywołujemy stepSimulation()
                     if (start - nextChangeAt >= 0) {
                         stepSimulation(CHANGE_INTERVAL_NANOS);
                         nextChangeAt += CHANGE_INTERVAL_NANOS;
+                        // ... i publikujemy snapshot
                         publishStateSnapshot();
                     }
                 } catch (Exception tickError) {
@@ -79,6 +82,7 @@ public class SimulationThread extends SimThread {
                 long elapsed = System.nanoTime() - start;
                 long sleepNanos = STEP_NANOS - elapsed;
                 if (sleepNanos > 0) {
+                    // Tego trochę nie rozumiem
                     Thread.sleep(sleepNanos / 1_000_000L, (int) (sleepNanos % 1_000_000L));
                 }
             }
@@ -99,12 +103,15 @@ public class SimulationThread extends SimThread {
     private void stepSimulation(long deltaNanos) {
         changeCount++;
         log("Iteracja symulacji #" + changeCount + " (co " + TimeUnit.NANOSECONDS.toSeconds(deltaNanos) + " s)");
-        // TODO: logika zmian w farmie
+        // TODO: Logika zmian na farmie
     }
 
     public void setMachinesConsumer(Consumer<List<Machine>> listener) {
+        /**
+         *  Ustawiamy zachowanie machinesConsumer na umawianą już aktualizację ListView
+         * */
         List<Machine> snapshot;
-        synchronized (this) {
+        synchronized (this) {   // Tylko jeden wątek na raz może wykonać ten kod
             machinesConsumer = listener != null ? listener : s -> {};
             snapshot = getMachinesSnapshot();
         }
@@ -123,6 +130,7 @@ public class SimulationThread extends SimThread {
         synchronized (this) {
             this.chosenMachine = chosenMachine;
         }
+        //  PublishStateSnapshot w celu aktualizacji GUI
         publishStateSnapshot();
     }
 
@@ -148,6 +156,7 @@ public class SimulationThread extends SimThread {
 
 
     private List<Machine> getMachinesSnapshot() {
+        // Jeśli farma nie istnieje, to zwracamy pustą listę
         Farm currentFarm = SimulationThread.farm;
         if (currentFarm == null) {
             return List.of();
@@ -156,7 +165,7 @@ public class SimulationThread extends SimThread {
     }
 
     private void cleanup() {
-        // TODO: serializacja tu bedzie do plikow i wylaczanie wątku potem
+        // TODO: Zapis danych do plików
     }
 
     public void publishStateSnapshot() {
