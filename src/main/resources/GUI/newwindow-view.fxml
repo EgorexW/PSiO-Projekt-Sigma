@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="15.0" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="GUI.NewMachineController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+
+    <HBox spacing="12.0" alignment="TOP_LEFT" VBox.vgrow="ALWAYS">
+        <Label fx:id="titleLabel" text="Panel zakupu maszyn"/>
+    </HBox>
+
+    <VBox spacing="12.0" VBox.vgrow="ALWAYS">
+        <ListView fx:id="machinesListView"
+                  HBox.hgrow="ALWAYS"
+                  VBox.vgrow="ALWAYS"/>
+
+        <Button fx:id="purchaseMachineButton"
+                text="Zakup maszyny"
+                onAction="#executePurchaseMachine"/>
+    </VBox>
+</VBox>

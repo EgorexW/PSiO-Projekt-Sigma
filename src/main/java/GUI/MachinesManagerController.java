@@ -40,8 +40,9 @@ public class MachinesManagerController {
     @FXML
     public void handleAddMachineButton() {
         // TODO: dodawanie roznych maszyn
-        SimulationThread.getFarm().getMachinesManager().addMachine(SimulationThread.getInstance().getChosenMachine());
-        SimulationThread.getInstance().publishStateSnapshot();
+//        SimulationThread.getFarm().getMachinesManager().addMachine(SimulationThread.getInstance().getChosenMachine());
+//        SimulationThread.getInstance().publishStateSnapshot();
+        NewMachineWnd.open();
     }
 
     @FXML
